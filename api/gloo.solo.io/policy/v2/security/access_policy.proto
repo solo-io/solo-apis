@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_access.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_access.md" %}}
 // An access policy describes how clients should be authenticated and authorized
 // to access a service. For more information about cross-origin resource sharing,
 // see [this article](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).

@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_fault_injection.md" %}} Inject faults in a percentage of your requests to test how your app handles the errors.
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_fault_injection.md" %}} Inject faults in a percentage of your requests to test how your app handles the errors.
 // By using the policy, you can avoid deleting pods, delaying packets, or corrupting packets.
 // Fault specification is part of a VirtualService rule.
 //

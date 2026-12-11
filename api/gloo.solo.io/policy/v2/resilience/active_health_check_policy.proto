@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_healthcheck.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_healthcheck.md" %}}
 // If an upstream service is unavailable, the service is removed from the
 // load balancing pool until health is re-established. Active healthcheck
 // policies are applied at the *Destination* level. For more information,

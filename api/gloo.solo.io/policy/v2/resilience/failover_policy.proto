@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_failover.md" %}} 
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_failover.md" %}} 
 // If a backing service in a virtual destination is unhealthy, Gloo Mesh re-routes 
 // traffic to another healthy backing service by locality, as specified 
 // in the FailoverPolicy config.

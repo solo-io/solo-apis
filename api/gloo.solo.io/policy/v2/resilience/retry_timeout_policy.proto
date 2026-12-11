@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_retry_timeout.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_retry_timeout.md" %}}
 //
 // **Retries**: A retry specifies the maximum number of times an Envoy proxy attempts
 // to connect to a service if the initial call fails. Retries can enhance
@@ -7,7 +7,9 @@
 // such as a temporarily overloaded service or network.
 // The interval between retries (25ms+) is variable and determined automatically by Istio
 // to prevent the called service from being overwhelmed with requests.
-// The default retry behavior for HTTP requests is to retry twice before returning the error.
+// By default, Istio retries eligible requests up to two times for certain connection-level failures,
+// such as `connect-failure`, `refused-stream`, `unavailable`, and `cancelled`.
+// HTTP response status codes, including 503, are not retried by default. To retry on a status code, add it to the `retryOn` field, such as `connect-failure,503`.
 //
 // Like timeouts, Istio’s default retry behavior might not suit your application needs
 // in terms of latency or availability. For example, too many retries to a failed service

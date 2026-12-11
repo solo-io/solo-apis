@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_adaptive_request_concurrency.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_adaptive_request_concurrency.md" %}}
 //
 // By setting up adaptive concurrency, you can help protect your APIs from being overwhelmed by too many concurrent requests.
 // In the policy, you set up the parameters to control how many concurrent requests are allowed.
