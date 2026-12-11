@@ -621,7 +621,7 @@ type WorkspaceSettingsSpec_Options struct {
 	// You can add destinations back into the sidecar proxy config
 	// by enabling the `serviceIsolation.trimProxyConfig` field in the workspace settings or by using a `TrimProxyConfigPolicy`.
 	// The preferred way is the `TrimProxyConfigPolicy`, which gives you more fine-grained control over the allowed destinations than the workspace-wide `serviceIsolation.trimProxyConfig` setting.
-	// {{< reuse "conrefs/snippets/policies/trim-proxy-workloads-limit.md" >}}
+	// {{< reuse "gme-gmg-docs/snippets/policies/trim-proxy-workloads-limit.md" >}}
 	// For more information, see the
 	// [Trim proxy config guide](https://docs.solo.io/gloo-mesh-enterprise/latest/resiliency/trim-proxy-config/workspace-service-isolation/).
 	TrimAllProxyConfig bool `protobuf:"varint,5,opt,name=trim_all_proxy_config,json=trimAllProxyConfig,proto3" json:"trim_all_proxy_config,omitempty"`
@@ -795,7 +795,7 @@ type WorkspaceSettingsSpec_Options_ServiceIsolation struct {
 	// When enabled, trim the outbound config from the Istio sidecar proxies for any destination outside the workspace.
 	// The sidecar proxies keep the configuration for all destinations in the workspace (including imported destinations).
 	// To trim proxies for specific destinations with the workspace, you can use the `TrimProxyConfigPolicy` instead.
-	// {{< reuse "conrefs/snippets/policies/trim-proxy-workloads-limit.md" >}}
+	// {{< reuse "gme-gmg-docs/snippets/policies/trim-proxy-workloads-limit.md" >}}
 	TrimProxyConfig *wrapperspb.BoolValue `protobuf:"bytes,2,opt,name=trim_proxy_config,json=trimProxyConfig,proto3" json:"trim_proxy_config,omitempty"`
 	// Optional: When NetworkPolicy translation is enabled, by default, all available layers will be used to enforce Service Isolation.
 	// You can optionally explicitly define which available layers will enforce Service Isolation. Only the layers set here will be used.

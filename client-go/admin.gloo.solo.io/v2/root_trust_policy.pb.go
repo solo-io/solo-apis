@@ -11,7 +11,7 @@
 //
 // ## Examples
 //
-// The following example instructs {{% reuse "conrefs/snippets/policies/ov_fault_injection.md" %}} to
+// The following example instructs {{% reuse "gme-gmg-docs/snippets/policies/ov_fault_injection.md" %}} to
 // create a self-signed root CA certificate that is valid for 730 days.
 //
 // ```yaml

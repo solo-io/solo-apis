@@ -266,7 +266,7 @@ type ConnectionPolicySpec_Config_TCPConfig struct {
 	// with the probes field set to 9 and the time and interval fields set to 180s,
 	// and setting these values will override the defaults for selected VirtualDestinations.
 	TcpKeepalive *v2.TCPKeepalive `protobuf:"bytes,1,opt,name=tcp_keepalive,json=tcpKeepalive,proto3" json:"tcp_keepalive,omitempty"`
-	// Sets the maximum allowed connections to the destination host.
+	// Sets the maximum allowed connections to the destination host. If not set, up to 2^32-1 connections are allowed.
 	MaxConnections int32 `protobuf:"varint,2,opt,name=max_connections,json=maxConnections,proto3" json:"max_connections,omitempty"`
 	// Sets the TCP connection timeout. It must be greater than or equal to 1ms.
 	// For information about the value format, see the [Google protocol buffer documentation](https://protobuf.dev/reference/protobuf/google.protobuf/#duration).
@@ -331,7 +331,7 @@ type ConnectionPolicySpec_Config_HTTPConfig struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Maximum number of requests per connection to a backend. Setting this parameter to 1 disables keep alive. Default 0, meaning “unlimited”, up to 2^29.
+	// Maximum number of requests per connection to a backend. Setting this parameter to 1 disables keep alive. Default 0, meaning "unlimited", up to 2^29.
 	MaxRequestsPerConnection int32 `protobuf:"varint,1,opt,name=max_requests_per_connection,json=maxRequestsPerConnection,proto3" json:"max_requests_per_connection,omitempty"`
 	// Maximum number of retries that can be outstanding to all hosts in a cluster at a given time. Defaults to 2^32-1.
 	MaxRetries int32 `protobuf:"varint,2,opt,name=max_retries,json=maxRetries,proto3" json:"max_retries,omitempty"`

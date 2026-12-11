@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_access_logs.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_access_logs.md" %}}
 // You can use access log policies to configure log collection for workloads
 // that have injected sidecars or are standalone proxies, such as gateways.
 // AccessLogPolicies are applied at the *Workload* level.

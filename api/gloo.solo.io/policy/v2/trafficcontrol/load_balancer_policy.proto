@@ -264,31 +264,28 @@ message LoadBalancerPolicySpec {
     // lost when one or more hosts are added or removed from the destination
     // service.
     //
-    // {{% alert context="info" %}}
-    // Consistent hashing is less reliable than a common sticky session implementation,
-    // in which the upstream service is encoded in a cookie and affinity can be maintained
-    // for as long as the upstream service is available. With consistent hashing, affinity
-    // might be lost when an upstream service is added or removed. 
-    // {{% /alert %}}
-    //
-    // {{% alert context="warning" %}}
-    // Consistent hashing requires all proxies to be aware of the same endpoints.
-    // This requirement is not met if you configure locality-based load balancing
-    // and proxies are spread across localities.
-    // To use locality-based load balancing and consistent hashing together,
-    // all proxies must be in the same locality,
-    // or a high-level load balancer must handle locality affinity.
-    // {{% /alert %}}
-    //
-    // {{% alert %}}
-    // When using consistent hashing for virtual destinations in a multicluster setup,
-    // you must set `spec.clientMode.tlsTermination` to `{}` on the virtual destination
-    // to ensure proper hashing through the east-west gateway. 
+    // > [!NOTE]
+    // > Consistent hashing is less reliable than a common sticky session implementation,
+    // > in which the upstream service is encoded in a cookie and affinity can be maintained
+    // > for as long as the upstream service is available. With consistent hashing, affinity
+    // > might be lost when an upstream service is added or removed.
     // 
-    // Keep in mind the following considerations when enabling TLS termination on a virtual destination: 
-    // - With TLS termination enabled, the gateway allows traffic to be forwarded to both mTLS and non-mTLS workloads. For mTLS workloads, a new TLS connection is established with the destination before traffic is forwarded. However, unencrypted traffic is forwarded to non-mTLS workloads.
-    // - The SPIFFE ID of the request changes from the client to the east-west gateway. An Istio Authorization policy is automatically created that allows traffic from the east-west gateway. This can impact metrics collection as you might not be able to determine the clients that the request came from.
-    // {{% /alert %}}
+    // > [!WARNING]
+    // > Consistent hashing requires all proxies to be aware of the same endpoints.
+    // > This requirement is not met if you configure locality-based load balancing
+    // > and proxies are spread across localities.
+    // > To use locality-based load balancing and consistent hashing together,
+    // > all proxies must be in the same locality,
+    // > or a high-level load balancer must handle locality affinity.
+    // 
+    // > [!NOTE]
+    // > When using consistent hashing for virtual destinations in a multicluster setup,
+    // > you must set `spec.clientMode.tlsTermination` to `{}` on the virtual destination
+    // > to ensure proper hashing through the east-west gateway. 
+    // >
+    // > Keep in mind the following considerations when enabling TLS termination on a virtual destination: 
+    // > - With TLS termination enabled, the gateway allows traffic to be forwarded to both mTLS and non-mTLS workloads. For mTLS workloads, a new TLS connection is established with the destination before traffic is forwarded. However, unencrypted traffic is forwarded to non-mTLS workloads.
+    // > - The SPIFFE ID of the request changes from the client to the east-west gateway. An Istio Authorization policy is automatically created that allows traffic from the east-west gateway. This can impact metrics collection as you might not be able to determine the clients that the request came from.
     //
     // **Configuration constraints**: Only one of the following settings can be set.
     //

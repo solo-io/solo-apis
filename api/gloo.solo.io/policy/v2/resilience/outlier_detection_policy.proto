@@ -1,4 +1,4 @@
-// {{% reuse "conrefs/snippets/policies/ov_outlier_detection.md" %}}
+// {{% reuse "gme-gmg-docs/snippets/policies/ov_outlier_detection.md" %}}
 //
 //Outlier detection is an important part of building resilient apps.
 // An outlier detection policy sets up several conditions,
