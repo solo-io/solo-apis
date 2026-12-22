@@ -4504,7 +4504,7 @@ func (x *OpaAuthOptions) GetReturnDecisionReason() bool {
 }
 
 // Enforce Open Policy Agent (OPA) policies through an OPA sidecar
-// to the the Gloo external auth server, or by bringing your own OPA server.
+// to the Gloo external auth server, or by bringing your own OPA server.
 // This way, you can use OPA at scale and with additional capabilities, such as bundling or caching.
 //
 // For smaller operations or quick tests, you might use the OpaAuth setting instead.
