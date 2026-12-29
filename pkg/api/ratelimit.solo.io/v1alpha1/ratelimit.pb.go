@@ -34,8 +34,7 @@ const (
 	// Count the LLM tokens to apply ratelimit.
 	// This field is only used for ratelimiting AI backends that emit a token count and is used by agentgateway.
 	LimitType_TOKEN LimitType = 1
-	// Count spend, used by agentgateway budgets. Gloo Gateway does not support it and
-	// reports an error for a route that uses it.
+	// Count spend, used by agentgateway budgets. Gloo Gateway does not support it.
 	LimitType_COST LimitType = 2
 )
 
