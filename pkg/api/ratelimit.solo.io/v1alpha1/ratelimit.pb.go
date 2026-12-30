@@ -34,6 +34,8 @@ const (
 	// Count the LLM tokens to apply ratelimit.
 	// This field is only used for ratelimiting AI backends that emit a token count and is used by agentgateway.
 	LimitType_TOKEN LimitType = 1
+	// Count spend. Only agentgateway budgets support it.
+	LimitType_COST LimitType = 2
 )
 
 // Enum value maps for LimitType.
@@ -41,10 +43,12 @@ var (
 	LimitType_name = map[int32]string{
 		0: "REQUEST",
 		1: "TOKEN",
+		2: "COST",
 	}
 	LimitType_value = map[string]int32{
 		"REQUEST": 0,
 		"TOKEN":   1,
+		"COST":    2,
 	}
 )
 
@@ -2253,10 +2257,11 @@ const file_github_com_solo_io_solo_apis_api_rate_limiter_v1alpha1_ratelimit_prot
 	"\x10dynamic_metadata\x18\x01 \x01(\v2/.ratelimit.api.solo.io.Override.DynamicMetadataH\x00R\x0fdynamicMetadata\x1aa\n" +
 	"\x0fDynamicMetadata\x12N\n" +
 	"\fmetadata_key\x18\x01 \x01(\v2+.ratelimit.api.solo.io.MetaData.MetadataKeyR\vmetadataKeyB\x14\n" +
-	"\x12override_specifier*#\n" +
+	"\x12override_specifier*-\n" +
 	"\tLimitType\x12\v\n" +
 	"\aREQUEST\x10\x00\x12\t\n" +
-	"\x05TOKEN\x10\x01BI\xb8\xf5\x04\x01\xc0\xf5\x04\x01Z?github.com/solo-io/solo-apis/pkg/api/ratelimit.solo.io/v1alpha1b\x06proto3"
+	"\x05TOKEN\x10\x01\x12\b\n" +
+	"\x04COST\x10\x02BI\xb8\xf5\x04\x01\xc0\xf5\x04\x01Z?github.com/solo-io/solo-apis/pkg/api/ratelimit.solo.io/v1alpha1b\x06proto3"
 
 var (
 	file_github_com_solo_io_solo_apis_api_rate_limiter_v1alpha1_ratelimit_proto_rawDescOnce sync.Once

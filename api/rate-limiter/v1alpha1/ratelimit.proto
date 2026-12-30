@@ -271,6 +271,8 @@ enum LimitType {
     // Count the LLM tokens to apply ratelimit.
     // This field is only used for ratelimiting AI backends that emit a token count and is used by agentgateway. 
     TOKEN = 1;
+    // Count spend. Only agentgateway budgets support it.
+    COST = 2;
 }
 
 // A `RateLimit` specifies the actual rate limit that will be used when there is a match.
@@ -290,6 +292,9 @@ message RateLimit {
   Unit unit = 1;
 
   uint32 requests_per_unit = 2;
+
+  // rate-limiter also defines limit_type (10001) and requests_per_unit_64 (10002) here.
+  // They are left out on purpose: only agentgateway supports COST limits.
 }
 
 // Copied directly from envoy
