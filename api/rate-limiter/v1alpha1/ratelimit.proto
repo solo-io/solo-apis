@@ -271,7 +271,7 @@ enum LimitType {
     // Count the LLM tokens to apply ratelimit.
     // This field is only used for ratelimiting AI backends that emit a token count and is used by agentgateway. 
     TOKEN = 1;
-    // Count spend, used by agentgateway budgets. Gloo Gateway does not support it.
+    // Count spend. Only agentgateway budgets support it.
     COST = 2;
 }
 
@@ -294,7 +294,7 @@ message RateLimit {
   uint32 requests_per_unit = 2;
 
   // rate-limiter also defines limit_type (10001) and requests_per_unit_64 (10002) here.
-  // They are left out on purpose: Gloo Gateway does not support COST limits.
+  // They are left out on purpose: only agentgateway supports COST limits.
 }
 
 // Copied directly from envoy
